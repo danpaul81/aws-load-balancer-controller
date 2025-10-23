@@ -9,13 +9,14 @@ COPY go.mod go.mod
 COPY go.sum go.sum
 # cache deps before building and copying source so that we don't need to re-download as much
 # and so that source changes don't invalidate our downloaded layer
-RUN --mount=type=bind,target=. \
-    GOPROXY=direct go mod download
+#RUN --mount=type=bind,target=. \
+#    GOPROXY=direct go mod download
 
 FROM base AS build
 ARG TARGETOS
 ARG TARGETARCH
 ENV VERSION_PKG=sigs.k8s.io/aws-load-balancer-controller/pkg/version
+RUN apk add --no-cache --update git build-base
 RUN --mount=type=bind,target=. \
     --mount=type=cache,target=/root/.cache/go-build \
     GIT_VERSION=$(git describe --tags --dirty --always) && \

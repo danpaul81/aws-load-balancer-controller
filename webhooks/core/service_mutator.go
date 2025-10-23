@@ -48,8 +48,8 @@ func (m *serviceMutator) MutateCreate(ctx context.Context, obj runtime.Object) (
 		return svc, nil
 	}
 
-	svc.Spec.LoadBalancerClass = &m.loadBalancerClass
-	m.logger.Info("setting service loadBalancerClass", "service", svc.Name, "loadBalancerClass", m.loadBalancerClass)
+	//svc.Spec.LoadBalancerClass = &m.loadBalancerClass
+	m.logger.Info("not setting service loadBalancerClass", "service", svc.Name, "loadBalancerClass", m.loadBalancerClass)
 
 	return svc, nil
 }
